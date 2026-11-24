@@ -11,7 +11,7 @@ three sites cover the standard practice, so this folder only keeps what they do 
 ## what stays here
 
 - dsa that neetcode 150 does not drill: 0-1 bfs, a star, longest path in a dag, lca on a general (non bst) tree
-- python and typescript language practice, since none of these sites cover them as languages
+- typescript language practice (types, narrowing, schemas). basic python fluency comes from doing neetcode in python
 - systems and backend problems: concurrency in python and typescript, transactions and idempotency, queries, auth and policy, search and retrieval, agents
 - rust that applies the language to real systems: agent loops, tool registries, policy gates, a wal, vector search, a kv block allocator, latency percentiles
 - ml pieces the sites do not have: position embedding interpolation, episode aware windows and k fold, delay buffer replay, eval scoring and judge noise, cold start exploration, parameter counts
@@ -22,7 +22,7 @@ three sites cover the standard practice, so this folder only keeps what they do 
 every lesson has a short spec above each stub and a "try it" block at the bottom with commented asserts. write the solution, uncomment an assert and run the file from this folder:
 
 ```
-./run language_basics/03_dictionaries_and_sets.py
+./run trees_and_graphs/02_zero_one_bfs.py
 ./run agents/01_agent_loop_stop_conditions.rs
 ./run gpu_kernels/03_warp_shuffle_reduction.cu
 ```

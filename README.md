@@ -136,8 +136,6 @@ Revision (by concept, in this order; rust and cuda alongside inference, ml along
 
 the revision folder only keeps what these sites do not cover, see revision/README.md
 
-[ ] language_basics (01-06 done, 07-08 left)
-
 [ ] trees_and_graphs (01-04 left)
 
 [ ] ownership_and_mutation (01-02 left)

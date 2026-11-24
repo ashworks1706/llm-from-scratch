@@ -1,5 +1,5 @@
-# param count is arithmetic over the config. kv cache bytes per token =
-# 2 * layers * n_kv_heads * head_dim * bytes_per_elem. weights mem = params * bytes per param.
+# param count is arithmetic over the config: sum every weight matrix and norm.
+# (kv cache capacity planning is practised on tensortonic, see revision/README.md.)
 
 from dataclasses import dataclass
 
@@ -27,16 +27,6 @@ def param_count(c: Cfg) -> int:
     pass
 
 
-# 2. max_context
-# longest seq len that fits for this batch. kv is fp16 (2 bytes/elem).
-# available = gpu_bytes * (1 - overhead_frac) - param_count(c) * weight_bytes_per_param
-# kv_per_token = 2 * layers * n_kv_heads * head_dim * 2
-# return floor(available / (batch * kv_per_token)); available <= 0 -> 0.
-def max_context(c: Cfg, gpu_bytes: int, batch: int, weight_bytes_per_param: int = 2,
-                overhead_frac: float = 0.1) -> int:
-    pass
-
-
 # ---- try it ----
 if __name__ == '__main__':
     tiny = Cfg(vocab=10, dim=4, layers=1, n_heads=2, n_kv_heads=1, ffn_hidden=8)
@@ -44,5 +34,4 @@ if __name__ == '__main__':
     # assert param_count(tiny) == 236
     # assert param_count(Cfg(10, 4, 1, 2, 1, 8, tied_embeddings=True)) == 196
     # assert param_count(llama) == 8030261248
-    # assert max_context(tiny, 10000, 2) == 533
     pass
